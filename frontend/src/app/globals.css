@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 30% 98%;
+    --foreground: 220 40% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 10%;
+
+    --primary: 215 70% 22%;
+    --primary-foreground: 45 80% 95%;
+
+    --secondary: 215 25% 92%;
+    --secondary-foreground: 215 40% 20%;
+
+    --muted: 215 20% 94%;
+    --muted-foreground: 215 25% 45%;
+
+    --accent: 42 85% 55%;
+    --accent-foreground: 220 40% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 215 70% 22%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 220 40% 6%;
+    --foreground: 45 30% 93%;
+
+    --card: 220 38% 9%;
+    --card-foreground: 45 30% 93%;
+
+    --popover: 220 38% 9%;
+    --popover-foreground: 45 30% 93%;
+
+    --primary: 215 65% 52%;
+    --primary-foreground: 45 80% 95%;
+
+    --secondary: 215 30% 16%;
+    --secondary-foreground: 215 20% 80%;
+
+    --muted: 215 30% 14%;
+    --muted-foreground: 215 18% 58%;
+
+    --accent: 42 80% 52%;
+    --accent-foreground: 220 40% 6%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 28% 18%;
+    --input: 220 28% 18%;
+    --ring: 215 65% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary)) hsl(var(--muted));
+  }
+
+  html::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--primary));
+    border-radius: 9999px;
+    border: 1px solid hsl(var(--muted));
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--primary) / 0.8);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  ::selection {
+    background-color: hsl(var(--accent) / 0.3);
+    color: hsl(var(--accent-foreground));
+  }
+
+  ::-moz-selection {
+    background-color: hsl(var(--accent) / 0.3);
+    color: hsl(var(--accent-foreground));
+  }
+}
+
+@layer utilities {
+  .ocean-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(215 75% 32%) 40%,
+      hsl(200 70% 38%) 70%,
+      hsl(195 65% 45%) 100%
+    );
+  }
+
+  .ocean-gradient-subtle {
+    background: linear-gradient(
+      160deg,
+      hsl(var(--background)) 0%,
+      hsl(215 30% 93%) 50%,
+      hsl(200 35% 90%) 100%
+    );
+  }
+
+  .dark .ocean-gradient-subtle {
+    background: linear-gradient(
+      160deg,
+      hsl(var(--background)) 0%,
+      hsl(215 38% 10%) 50%,
+      hsl(200 35% 12%) 100%
+    );
+  }
+
+  .ocean-gradient-radial {
+    background: radial-gradient(
+      ellipse at 50% 100%,
+      hsl(200 65% 40% / 0.15) 0%,
+      hsl(215 70% 22% / 0.08) 50%,
+      transparent 70%
+    );
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--accent)) 0%,
+      hsl(45 90% 65%) 30%,
+      hsl(38 85% 58%) 50%,
+      hsl(45 90% 65%) 70%,
+      hsl(var(--accent)) 100%
+    );
+    background-size: 200% auto;
+    animation: gold-shimmer-sweep 3s linear infinite;
+  }
+
+  .gold-shimmer-text {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--accent)) 0%,
+      hsl(45 90% 65%) 30%,
+      hsl(38 85% 58%) 50%,
+      hsl(45 90% 65%) 70%,
+      hsl(var(--accent)) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gold-shimmer-sweep 3s linear infinite;
+  }
+
+  .gold-shimmer-border {
+    position: relative;
+  }
+
+  .gold-shimmer-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--accent)) 0%,
+      hsl(45 90% 65%) 50%,
+      hsl(var(--accent)) 100%
+    );
+    background-size: 200% auto;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: gold-shimmer-sweep 3s linear infinite;
+  }
+
+  .wave-pattern {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      hsl(var(--primary) / 0.04) 28px,
+      hsl(var(--primary) / 0.04) 30px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 28px,
+      hsl(var(--primary) / 0.04) 28px,
+      hsl(var(--primary) / 0.04) 30px
+    );
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      hsl(var(--primary) / 0.6) 0%,
+      hsl(var(--primary) / 0.3) 40%,
+      hsl(var(--primary) / 0.7) 100%
+    );
+  }
+
+  .luxury-card-glow {
+    box-shadow:
+      0 0 0 1px hsl(var(--accent) / 0.15),
+      0 4px 24px hsl(var(--primary) / 0.08),
+      0 1px 4px hsl(var(--primary) / 0.06);
+  }
+
+  .luxury-card-glow:hover {
+    box-shadow:
+      0 0 0 1px hsl(var(--accent) / 0.3),
+      0 8px 40px hsl(var(--primary) / 0.14),
+      0 2px 8px hsl(var(--primary) / 0.1);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@keyframes gold-shimmer-sweep {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}

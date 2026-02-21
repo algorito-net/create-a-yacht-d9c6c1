@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            border: 'hsl(var(--border))',
+            input: 'hsl(var(--input))',
+            ring: 'hsl(var(--ring))',
+            background: 'hsl(var(--background))',
+            foreground: 'hsl(var(--foreground))',
+            primary: { DEFAULT: 'hsl(var(--primary))', foreground: 'hsl(var(--primary-foreground))' },
+            secondary: { DEFAULT: 'hsl(var(--secondary))', foreground: 'hsl(var(--secondary-foreground))' },
+            destructive: { DEFAULT: 'hsl(var(--destructive))', foreground: 'hsl(var(--destructive-foreground))' },
+            muted: { DEFAULT: 'hsl(var(--muted))', foreground: 'hsl(var(--muted-foreground))' },
+            accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' },
+            card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
+            popover: { DEFAULT: 'hsl(var(--popover))', foreground: 'hsl(var(--popover-foreground))' },
+          },
+          borderRadius: { lg: 'var(--radius)', md: 'calc(var(--radius) - 2px)', sm: 'calc(var(--radius) - 4px)' },
+        }
+      }
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+    <style>
+        :root { --background: 224 71% 4%; --foreground: 210 20% 98%; --card: 224 50% 8%; --card-foreground: 210 20% 98%; --popover: 224 50% 8%; --popover-foreground: 210 20% 98%; --primary: 220 70% 55%; --primary-foreground: 210 20% 98%; --secondary: 215 28% 17%; --secondary-foreground: 210 20% 98%; --muted: 215 28% 17%; --muted-foreground: 218 11% 65%; --accent: 215 28% 17%; --accent-foreground: 210 20% 98%; --destructive: 0 63% 31%; --destructive-foreground: 210 20% 98%; --border: 216 34% 17%; --input: 216 34% 17%; --ring: 220 70% 55%; --radius: 0.75rem; }
+        body { margin: 0; background: hsl(var(--background)); color: hsl(var(--foreground)); font-family: 'Space Grotesk', system-ui, sans-serif; }
+        
+
+@layer base {
+  :root {
+    --background: 30 30% 98%;
+    --foreground: 220 40% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 10%;
+
+    --primary: 215 70% 22%;
+    --primary-foreground: 45 80% 95%;
+
+    --secondary: 215 25% 92%;
+    --secondary-foreground: 215 40% 20%;
+
+    --muted: 215 20% 94%;
+    --muted-foreground: 215 25% 45%;
+
+    --accent: 42 85% 55%;
+    --accent-foreground: 220 40% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 215 70% 22%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 220 40% 6%;
+    --foreground: 45 30% 93%;
+
+    --card: 220 38% 9%;
+    --card-foreground: 45 30% 93%;
+
+    --popover: 220 38% 9%;
+    --popover-foreground: 45 30% 93%;
+
+    --primary: 215 65% 52%;
+    --primary-foreground: 45 80% 95%;
+
+    --secondary: 215 30% 16%;
+    --secondary-foreground: 215 20% 80%;
+
+    --muted: 215 30% 14%;
+    --muted-foreground: 215 18% 58%;
+
+    --accent: 42 80% 52%;
+    --accent-foreground: 220 40% 6%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 28% 18%;
+    --input: 220 28% 18%;
+    --ring: 215 65% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary)) hsl(var(--muted));
+  }
+
+  html::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--primary));
+    border-radius: 9999px;
+    border: 1px solid hsl(var(--muted));
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--primary) / 0.8);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  ::selection {
+    background-color: hsl(var(--accent) / 0.3);
+    color: hsl(var(--accent-foreground));
+  }
+
+  ::-moz-selection {
+    background-color: hsl(var(--accent) / 0.3);
+    color: hsl(var(--accent-foreground));
+  }
+}
+
+@layer utilities {
+  .ocean-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(215 75% 32%) 40%,
+      hsl(200 70% 38%) 70%,
+      hsl(195 65% 45%) 100%
+    );
+  }
+
+  .ocean-gradient-subtle {
+    background: linear-gradient(
+      160deg,
+      hsl(var(--background)) 0%,
+      hsl(215 30% 93%) 50%,
+      hsl(200 35% 90%) 100%
+    );
+  }
+
+  .dark .ocean-gradient-subtle {
+    background: linear-gradient(
+      160deg,
+      hsl(var(--background)) 0%,
+      hsl(215 38% 10%) 50%,
+      hsl(200 35% 12%) 100%
+    );
+  }
+
+  .ocean-gradient-radial {
+    background: radial-gradient(
+      ellipse at 50% 100%,
+      hsl(200 65% 40% / 0.15) 0%,
+      hsl(215 70% 22% / 0.08) 50%,
+      transparent 70%
+    );
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--accent)) 0%,
+      hsl(45 90% 65%) 30%,
+      hsl(38 85% 58%) 50%,
+      hsl(45 90% 65%) 70%,
+      hsl(var(--accent)) 100%
+    );
+    background-size: 200% auto;
+    animation: gold-shimmer-sweep 3s linear infinite;
+  }
+
+  .gold-shimmer-text {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--accent)) 0%,
+      hsl(45 90% 65%) 30%,
+      hsl(38 85% 58%) 50%,
+      hsl(45 90% 65%) 70%,
+      hsl(var(--accent)) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gold-shimmer-sweep 3s linear infinite;
+  }
+
+  .gold-shimmer-border {
+    position: relative;
+  }
+
+  .gold-shimmer-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--accent)) 0%,
+      hsl(45 90% 65%) 50%,
+      hsl(var(--accent)) 100%
+    );
+    background-size: 200% auto;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: gold-shimmer-sweep 3s linear infinite;
+  }
+
+  .wave-pattern {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      hsl(var(--primary) / 0.04) 28px,
+      hsl(var(--primary) / 0.04) 30px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 28px,
+      hsl(var(--primary) / 0.04) 28px,
+      hsl(var(--primary) / 0.04) 30px
+    );
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      hsl(var(--primary) / 0.6) 0%,
+      hsl(var(--primary) / 0.3) 40%,
+      hsl(var(--primary) / 0.7) 100%
+    );
+  }
+
+  .luxury-card-glow {
+    box-shadow:
+      0 0 0 1px hsl(var(--accent) / 0.15),
+      0 4px 24px hsl(var(--primary) / 0.08),
+      0 1px 4px hsl(var(--primary) / 0.06);
+  }
+
+  .luxury-card-glow:hover {
+    box-shadow:
+      0 0 0 1px hsl(var(--accent) / 0.3),
+      0 8px 40px hsl(var(--primary) / 0.14),
+      0 2px 8px hsl(var(--primary) / 0.1);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@keyframes gold-shimmer-sweep {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState, useEffect, useRef, useCallback, useMemo, createContext, useContext } = React;
+
+        /* Stubs for Next.js APIs */
+        const useRouter = () => ({ push: () => {}, back: () => {}, replace: () => {}, pathname: '/' });
+        const usePathname = () => '/';
+        const useSearchParams = () => new URLSearchParams();
+        const useParams = () => ({});
+        const cn = (...classes) => classes.filter(Boolean).join(' ');
+
+        
+
+
+  Anchor,
+  Instagram,
+  Twitter,
+  Facebook,
+  Youtube,
+  Linkedin,
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  Send,
+  ChevronRight,
+  ArrowRight,
+} from "lucide-react";
+
+const socialLinks = [
+  { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
+  { icon: Twitter, href: "https://twitter.com", label: "Twitter / X" },
+  { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
+  { icon: Youtube, href: "https://youtube.com", label: "YouTube" },
+  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
+];
+
+const quickLinks = [
+  { label: "Our Fleet", href: "/yachts" },
+  { label: "About Us", href: "/about" },
+  { label: "Destinations", href: "/destinations" },
+  { label: "Charter Packages", href: "/packages" },
+  { label: "Crew & Services", href: "/services" },
+  { label: "Blog & News", href: "/blog" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact Us", href: "/contact" },
+];
+
+const fleetTypes = [
+  { label: "Motor Yachts", href: "/yachts?type=motor" },
+  { label: "Sailing Yachts", href: "/yachts?type=sailing" },
+  { label: "Catamarans", href: "/yachts?type=catamaran" },
+  { label: "Superyachts", href: "/yachts?type=super" },
+  { label: "Explorer Yachts", href: "/yachts?type=explorer" },
+  { label: "Classic Yachts", href: "/yachts?type=classic" },
+  { label: "Sport Cruisers", href: "/yachts?type=sport" },
+  { label: "Gulets", href: "/yachts?type=gulet" },
+];
+
+const contactInfo = [
+  {
+    icon: MapPin,
+    label: "Headquarters",
+    value: "Marina Grande, 80073\nCapri, Italy",
+  },
+  {
+    icon: Phone,
+    label: "Charter Desk",
+    value: "+39 081 837 0000",
+  },
+  {
+    icon: Mail,
+    label: "Email Us",
+    value: "charter@azureyachts.com",
+  },
+  {
+    icon: Clock,
+    label: "Office Hours",
+    value: "Mon–Sat: 8:00 AM – 8:00 PM CET",
+  },
+];
+
+function Footer() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setLoading(true);
+    await new Promise((r) => setTimeout(r, 900));
+    setSubscribed(true);
+    setLoading(false);
+    setEmail("");
+  };
+
+  return (
+    <footer
+      className="relative bg-foreground text-background overflow-hidden"
+      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+    >
+      {/* ── Anchor Wave SVG Decoration ─────────────────────────────────── */}
+      <div className="absolute top-0 left-0 w-full overflow-hidden leading-[0] pointer-events-none">
+        <svg
+          viewBox="0 0 1440 80"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+          className="w-full h-20 block"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,40 C180,80 360,0 540,40 C720,80 900,0 1080,40 C1260,80 1380,20 1440,40 L1440,0 L0,0 Z"
+            fill="hsl(var(--background))"
+          />
+          {/* Floating anchor icons along wave */}
+          <g fill="hsl(var(--primary))" opacity="0.18">
+            <text x="120" y="28" fontSize="14" textAnchor="middle">
+              ⚓
+            </text>
+            <text x="420" y="52" fontSize="11" textAnchor="middle">
+              ⚓
+            </text>
+            <text x="760" y="32" fontSize="16" textAnchor="middle">
+              ⚓
+            </text>
+            <text x="1060" y="50" fontSize="10" textAnchor="middle">
+              ⚓
+            </text>
+            <text x="1320" y="30" fontSize="13" textAnchor="middle">
+              ⚓
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      {/* ── Subtle Background Pattern ───────────────────────────────────── */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-0">
+        {/* ── Newsletter Banner ───────────────────────────────────────────── */}
+        <div className="mb-16 rounded-2xl border border-background/10 bg-background/5 backdrop-blur-sm p-8 flex flex-col md:flex-row items-center gap-6 justify-between">
+          <div className="flex-1 min-w-0">
+            <h3 className="text-xl font-bold text-background mb-1 tracking-tight">
+              Set Sail With Exclusive Offers
+            </h3>
+            <p className="text-background/60 text-sm leading-relaxed">
+              Join 12,000+ seafarers receiving curated itineraries, early-access
+              deals, and luxury charter insights.
+            </p>
+          </div>
+          <form
+            onSubmit={handleSubscribe}
+            className="flex flex-col sm:flex-row gap-3 w-full md:w-auto md:min-w-[380px]"
+          >
+            {subscribed ? (
+              <div className="flex items-center gap-2 px-5 py-3 rounded-lg bg-primary/20 border border-primary/30 text-background text-sm font-medium w-full justify-center">
+                <span className="text-lg">🎉</span>
+                You&apos;re on board! Welcome aboard.
+              </div>
+            ) : (
+              <>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="your@email.com"
+                  required
+                  className="flex-1 rounded-lg border border-background/20 bg-background/10 px-4 py-3 text-sm text-background placeholder:text-background/40 focus:outline-none focus:border-primary focus:bg-background/15 transition-all"
+                />
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all hover:opacity-90 active:scale-95 disabled:opacity-60 whitespace-nowrap"
+                >
+                  {loading ? (
+                    <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                  ) : (
+                    <Send className="h-4 w-4" />
+                  )}
+                  {loading ? "Subscribing…" : "Subscribe"}
+                </button>
+              </>
+            )}
+          </form>
+        </div>
+
+        {/* ── Main Four-Column Grid ───────────────────────────────────────── */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-16 border-b border-background/10">
+          {/* ── Column 1: Brand ──────────────────────────────────────────── */}
+          <div className="flex flex-col gap-5">
+            {/* Logo */}
+            <a href="/" className="group flex items-center gap-3 w-fit">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary shadow-lg group-hover:scale-105 transition-transform duration-200">
+                <Anchor className="h-5 w-5 text-primary-foreground" />
+              </div>
+              <span className="text-xl font-extrabold text-background tracking-tight leading-none">
+                Azure
+                <br />
+                <span className="text-primary text-sm font-semibold tracking-[0.15em] uppercase">
+                  Yachts
+                </span>
+              </span>
+            </a>
+
+            {/* Tagline */}
+            <p className="text-background/60 text-sm leading-relaxed max-w-xs">
+              Setting the standard in luxury yacht charters since 2002.
+              Unforgettable voyages across the world's most coveted waters.
+            </p>
+
+            {/* Rating Badge */}
+            <div className="flex items-center gap-2">
+              <div className="flex gap-0.5">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <span key={i} className="text-primary text-sm">
+                    ★
+                  </span>
+                ))}
+              </div>
+              <span className="text-background/50 text-xs">
+                4.9 · 2,400+ reviews
+              </span>
+            </div>
+
+            {/* Social Icons */}
+            <div className="flex items-center gap-3 flex-wrap">
+              {socialLinks.map(({ icon: Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="group flex h-9 w-9 items-center justify-center rounded-full border border-background/15 bg-background/5 text-background/60 hover:border-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 active:scale-90"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
+
+            {/* Certifications row */}
+            <div className="flex flex-wrap gap-2 mt-1">
+              {["MCA", "MYBA", "ISO 9001", "RINA"].map((cert) => (
+                <span
+                  key={cert}
+                  className="rounded-full border border-background/15 px-2.5 py-0.5 text-[10px] font-semibold text-background/50 tracking-wider uppercase"
+                >
+                  {cert}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* ── Column 2: Quick Links ─────────────────────────────────────── */}
+          <div>
+            <h4 className="text-background font-bold text-sm uppercase tracking-widest mb-5 flex items-center gap-2">
+              <span className="h-px w-4 bg-primary inline-block" />
+              Quick Links
+            </h4>
+            <ul className="space-y-2.5">
+              {quickLinks.map(({ label, href }) => (
+                <li key={label}>
+                  <Link
+                    href={href}
+                    className="group flex items-center gap-2 text-sm text-background/60 hover:text-background transition-colors duration-150"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5 text-primary opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-150" />
+                    <span className="group-hover:translate-x-1 transition-transform duration-150">
+                      {label}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* ── Column 3: Fleet Types ─────────────────────────────────────── */}
+          <div>
+            <h4 className="text-background font-bold text-sm uppercase tracking-widest mb-5 flex items-center gap-2">
+              <span className="h-px w-4 bg-primary inline-block" />
+              Our Fleet
+            </h4>
+            <ul className="space-y-2.5">
+              {fleetTypes.map(({ label, href }) => (
+                <li key={label}>
+                  <Link
+                    href={href}
+                    className="group flex items-center gap-2 text-sm text-background/60 hover:text-background transition-colors duration-150"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5 text-primary opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-150" />
+                    <span className="group-hover:translate-x-1 transition-transform duration-150">
+                      {label}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            {/* Mini CTA */}
+            <Link
+              href="/yachts"
+              className="group mt-6 inline-flex items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/10 px-3.5 py-2 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200"
+            >
+              Browse Full Fleet
+              <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </a>
+          </div>
+
+          {/* ── Column 4: Contact Info ────────────────────────────────────── */}
+          <div>
+            <h4 className="text-background font-bold text-sm uppercase tracking-widest mb-5 flex items-center gap-2">
+              <span className="h-px w-4 bg-primary inline-block" />
+              Contact Us
+            </h4>
+            <ul className="space-y-5">
+              {contactInfo.map(({ icon: Icon, label, value }) => (
+                <li key={label} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-background/8 border border-background/10">
+                    <Icon className="h-4 w-4 text-primary" />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-semibold text-background/40 uppercase tracking-wider mb-0.5">
+                      {label}
+                    </p>
+                    <p className="text-sm text-background/75 leading-relaxed whitespace-pre-line">
+                      {value}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            {/* Emergency line */}
+            <div className="mt-5 rounded-lg border border-primary/20 bg-primary/8 px-4 py-3">
+              <p className="text-[11px] font-bold text-primary uppercase tracking-wider mb-0.5">
+                24/7 Emergency Line
+              </p>
+              <a
+                href="tel:+390818370001"
+                className="text-sm font-semibold text-background hover:text-primary transition-colors"
+              >
+                +39 081 837 0001
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Bottom Bar ─────────────────────────────────────────────────── */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 text-xs text-background/40">
+          {/* Copyright */}
+          <p className="text-center sm:text-left">
+            © {new Date().getFullYear()} Azure Yachts S.r.l. All rights
+            reserved.{" "}
+            <span className="text-background/25">
+              · Registered in Italy · VAT IT04583210634
+            </span>
+          </p>
+
+          {/* Legal Links */}
+          <nav className="flex items-center gap-1 flex-wrap justify-center">
+            {[
+              { label: "Privacy Policy", href: "/privacy" },
+              { label: "Terms of Service", href: "/terms" },
+              { label: "Cookie Policy", href: "/cookies" },
+              { label: "Accessibility", href: "/accessibility" },
+              { label: "Sitemap", href: "/sitemap.xml" },
+            ].map(({ label, href }, i, arr) => (
+              <span key={label} className="flex items-center gap-1">
+                <Link
+                  href={href}
+                  className="hover:text-background transition-colors duration-150 py-1"
+                >
+                  {label}
+                </a>
+                {i < arr.length - 1 && (
+                  <span className="text-background/20 select-none">·</span>
+                )}
+              </span>
+            ))}
+          </nav>
+        </div>
+
+        {/* ── Subdomains Row ─────────────────────────────────────────────── */}
+        <div className="border-t border-background/8 py-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[11px] text-background/30">
+          <span className="font-semibold text-background/20 uppercase tracking-wider">
+            Part of Azure Group:
+          </span>
+          {[
+            { label: "Booking", href: "https://booking.azureyachts.com" },
+            { label: "Charter", href: "https://charter.azureyachts.com" },
+            { label: "Management", href: "https://manage.azureyachts.com" },
+            { label: "Events", href: "https://events.azureyachts.com" },
+            { label: "Crew Portal", href: "https://crew.azureyachts.com" },
+          ].map(({ label, href }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-background/60 transition-colors duration-150"
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+
+
+
+
+
+
+
+
+function StarRating({ rating, reviewCount }: { rating; reviewCount }) {
+  const stars = Array.from({ length: 5 }, (_, i) => {
+    const filled = i < Math.floor(rating);
+    const half = !filled && i < rating;
+    return { filled, half, index: i };
+  });
+
+  return (
+    <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-0.5">
+        {stars.map(({ filled, half, index }) => (
+          <span key={index} className="relative inline-flex">
+            <Star
+              size={14}
+              className="text-muted-foreground"
+              strokeWidth={1.5}
+            />
+            {(filled || half) && (
+              <span
+                className="absolute inset-0 overflow-hidden"
+                style={{ width: half ? "50%" : "100%" }}
+              >
+                <Star
+                  size={14}
+                  className="text-primary fill-primary"
+                  strokeWidth={1.5}
+                />
+              </span>
+            )}
+          </span>
+        ))}
+      </div>
+      <span className="text-xs text-muted-foreground font-medium">
+        {rating.toFixed(1)}{" "}
+        <span className="text-muted-foreground/70">({reviewCount})</span>
+      </span>
+    </div>
+  );
+}
+
+function YachtCard({
+  id,
+  name,
+  type,
+  capacity,
+  pricePerDay,
+  rating,
+  reviewCount,
+  imageUrl,
+  featured = false,
+}) {
+  const [isFavorited, setIsFavorited] = useState(false);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+      whileHover={{ scale: 1.02 }}
+      className={cn(
+        "relative rounded-2xl border border-border bg-card shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col",
+        "font-[Space_Grotesk,sans-serif]"
+      )}
+    >
+      {/* Image Container */}
+      <div className="relative w-full aspect-[4/3] overflow-hidden">
+        <img
+          src={imageUrl}
+          alt={`${name} yacht`}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          loading="lazy"
+        />
+
+        {/* Bottom gradient overlay */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(to top, hsl(var(--foreground) / 0.65) 0%, hsl(var(--foreground) / 0.15) 45%, transparent 100%)",
+          }}
+        />
+
+        {/* Featured Ribbon — top-left diagonal */}
+        {featured && (
+          <div
+            className="absolute top-0 left-0 overflow-hidden w-28 h-28 pointer-events-none"
+            aria-label="Featured"
+          >
+            <div
+              className={cn(
+                "absolute bg-primary text-primary-foreground text-[10px] font-bold tracking-widest uppercase",
+                "flex items-center justify-center"
+              )}
+              style={{
+                width: "140px",
+                top: "22px",
+                left: "-30px",
+                transform: "rotate(-45deg)",
+                padding: "4px 0",
+                boxShadow: "0 2px 6px hsl(var(--foreground) / 0.25)",
+              }}
+            >
+              FEATURED
+            </div>
+          </div>
+        )}
+
+        {/* Favorite Button — top-right */}
+        <button
+          onClick={() => setIsFavorited((prev) => !prev)}
+          aria-label={isFavorited ? "Remove from favorites" : "Add to favorites"}
+          className={cn(
+            "absolute top-3 right-3 z-10 flex items-center justify-center",
+            "w-8 h-8 rounded-full backdrop-blur-sm border border-border/40",
+            "bg-card/70 hover:bg-card transition-colors duration-200 cursor-pointer"
+          )}
+        >
+          <motion.div
+            animate={{ scale: isFavorited ? [1, 1.35, 1] : 1 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+          >
+            <Heart
+              size={16}
+              strokeWidth={2}
+              className={cn(
+                "transition-colors duration-200",
+                isFavorited
+                  ? "fill-primary text-primary"
+                  : "text-foreground fill-transparent"
+              )}
+            />
+          </motion.div>
+        </button>
+
+        {/* Type Badge — bottom-left over image */}
+        <div className="absolute bottom-3 left-3 z-10">
+          <span
+            className={cn(
+              "bg-accent text-accent-foreground text-[11px] font-semibold uppercase tracking-wider",
+              "px-2.5 py-1 rounded-full"
+            )}
+          >
+            {type}
+          </span>
+        </div>
+      </div>
+
+      {/* Card Body */}
+      <div className="flex flex-col flex-1 p-4 gap-3">
+        {/* Name */}
+        <h3 className="text-foreground text-lg font-bold leading-snug tracking-tight line-clamp-1">
+          {name}
+        </h3>
+
+        {/* Capacity + Rating row */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 text-muted-foreground">
+            <Users size={14} strokeWidth={2} className="shrink-0" />
+            <span className="text-xs font-medium">
+              Up to {capacity} guests
+            </span>
+          </div>
+          <StarRating rating={rating} reviewCount={reviewCount} />
+        </div>
+
+        {/* Divider */}
+        <div className="h-px bg-border" />
+
+        {/* Price + CTA row */}
+        <div className="flex items-center justify-between gap-3 mt-auto">
+          <div className="flex flex-col">
+            <span className="text-[11px] text-muted-foreground font-medium uppercase tracking-wider">
+              From
+            </span>
+            <div className="flex items-baseline gap-1">
+              <span className="text-foreground text-xl font-bold">
+                ${pricePerDay.toLocaleString()}
+              </span>
+              <span className="text-muted-foreground text-xs font-medium">
+                / day
+              </span>
+            </div>
+          </div>
+
+          <Link
+            href={`/yachts/${id}`}
+            className={cn(
+              "inline-flex items-center justify-center",
+              "bg-primary text-primary-foreground",
+              "text-sm font-semibold rounded-xl",
+              "px-4 py-2",
+              "hover:opacity-90 active:opacity-80 transition-opacity duration-150",
+              "whitespace-nowrap"
+            )}
+          >
+            View Details
+          </a>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+
+
+
+
+
+
+const NAV_LINKS = [
+  { label: "Fleet", href: "/yachts" },
+  { label: "Destinations", href: "/destinations" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  return (
+    <>
+      <header
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out",
+          scrolled
+            ? "bg-card/95 backdrop-blur-md border-b border-border shadow-sm"
+            : "bg-transparent border-b border-transparent"
+        )}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 lg:h-20">
+            {/* ── Logo ── */}
+            <Link
+              href="/"
+              className="flex items-center gap-2.5 group shrink-0"
+              aria-label="LuxeWave — Home"
+            >
+              <span
+                className={cn(
+                  "flex items-center justify-center w-9 h-9 rounded-xl transition-all duration-300",
+                  "bg-primary group-hover:scale-110 group-hover:rotate-[-8deg]"
+                )}
+              >
+                <Anchor className="w-5 h-5 text-primary-foreground" strokeWidth={2.2} />
+              </span>
+              <span
+                className={cn(
+                  "text-xl font-bold tracking-tight transition-colors duration-300",
+                  scrolled ? "text-foreground" : "text-foreground"
+                )}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                Luxe<span className="text-primary">Wave</span>
+              </span>
+            </a>
+
+            {/* ── Desktop Nav ── */}
+            <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+              {NAV_LINKS.map((link) => {
+                const isActive =
+                  link.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(
+                      "relative px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-200",
+                      "hover:text-primary hover:bg-muted/60",
+                      isActive
+                        ? "text-primary"
+                        : scrolled
+                        ? "text-foreground"
+                        : "text-foreground/90"
+                    )}
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    {link.label}
+                    {/* Active underline */}
+                    <span
+                      className={cn(
+                        "absolute bottom-1 left-4 right-4 h-0.5 rounded-full bg-primary",
+                        "transition-all duration-300 ease-out origin-left",
+                        isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+                      )}
+                    />
+                  </a>
+                );
+              })}
+            </nav>
+
+            {/* ── Desktop CTA Buttons ── */}
+            <div className="hidden md:flex items-center gap-3">
+              <Link
+                href="/login"
+                className={cn(
+                  "px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200",
+                  "border border-border hover:border-primary/50 hover:text-primary hover:bg-muted/50",
+                  "active:scale-95",
+                  scrolled ? "text-foreground" : "text-foreground/90"
+                )}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                Login
+              </a>
+              <Link
+                href="/book"
+                className={cn(
+                  "px-5 py-2 text-sm font-semibold rounded-lg transition-all duration-200",
+                  "bg-primary text-primary-foreground",
+                  "hover:opacity-90 hover:shadow-lg hover:shadow-primary/25",
+                  "active:scale-95"
+                )}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                Book Now
+              </a>
+            </div>
+
+            {/* ── Mobile Hamburger ── */}
+            <button
+              className={cn(
+                "md:hidden flex items-center justify-center w-10 h-10 rounded-lg",
+                "border border-border transition-all duration-200",
+                "hover:bg-muted/60 active:scale-95",
+                scrolled ? "text-foreground" : "text-foreground"
+              )}
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? (
+                <X className="w-5 h-5" strokeWidth={2} />
+              ) : (
+                <Menu className="w-5 h-5" strokeWidth={2} />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* ── Mobile Drawer ── */}
+        <div
+          className={cn(
+            "md:hidden overflow-hidden transition-all duration-500 ease-in-out",
+            "bg-card/98 backdrop-blur-md border-b border-border",
+            mobileOpen ? "max-h-[480px] opacity-100" : "max-h-0 opacity-0"
+          )}
+          aria-hidden={!mobileOpen}
+        >
+          <nav
+            className="max-w-7xl mx-auto px-4 sm:px-6 pb-6 pt-2 flex flex-col gap-1"
+            aria-label="Mobile navigation"
+          >
+            {NAV_LINKS.map((link, i) => {
+              const isActive =
+                link.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-medium",
+                    "transition-all duration-200 border",
+                    isActive
+                      ? "bg-primary/10 border-primary/30 text-primary"
+                      : "border-transparent text-foreground/80 hover:bg-muted/60 hover:text-foreground hover:border-border"
+                  )}
+                  style={{
+                    fontFamily: "'Space Grotesk', sans-serif",
+                    transitionDelay: mobileOpen ? `${i * 50}ms` : "0ms",
+                  }}
+                >
+                  {isActive && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                  )}
+                  {link.label}
+                </a>
+              );
+            })}
+
+            {/* Mobile CTA */}
+            <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-border">
+              <Link
+                href="/login"
+                className={cn(
+                  "flex items-center justify-center px-4 py-3 rounded-xl text-sm font-medium",
+                  "border border-border text-foreground hover:bg-muted/60 hover:border-primary/40",
+                  "transition-all duration-200 active:scale-95"
+                )}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                Login
+              </a>
+              <Link
+                href="/book"
+                className={cn(
+                  "flex items-center justify-center px-4 py-3 rounded-xl text-sm font-semibold",
+                  "bg-primary text-primary-foreground",
+                  "hover:opacity-90 hover:shadow-lg hover:shadow-primary/25",
+                  "transition-all duration-200 active:scale-95"
+                )}
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                Book Now
+              </a>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      {/* ── Mobile Overlay Backdrop ── */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-background/40 backdrop-blur-sm md:hidden"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+    </>
+  );
+}
+
+
+
+  motion,
+  useInView,
+  useAnimation,
+  AnimatePresence,
+} from "framer-motion";
+
+
+
+// ─── Animation Variants ────────────────────────────────────────────────────
+
+const fadeUpVariant = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94], delay },
+  }),
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
+};
+
+const cardVariant = {
+  hidden: { opacity: 0, y: 36 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
+  },
+};
+
+const scaleVariant = {
+  hidden: { opacity: 0, scale: 0.92 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] },
+  },
+};
+
+// ─── Custom Hook: Count Up ─────────────────────────────────────────────────
+
+function useCountUp(target, duration = 1800, enabled = false) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!enabled) return;
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        setCount(target);
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(start));
+      }
+    }, 16);
+    return () => clearInterval(timer);
+  }, [target, duration, enabled]);
+  return count;
+}
+
+// ─── Stat Item ─────────────────────────────────────────────────────────────
+
+function StatItem({
+  prefix = "",
+  target,
+  suffix = "",
+  label,
+  enabled,
+}: {
+  prefix?;
+  target;
+  suffix?;
+  label;
+  enabled;
+}) {
+  const count = useCountUp(target, 1600, enabled);
+  return (
+    <div className="flex flex-col items-center gap-1 px-6 py-4">
+      <span className="text-4xl font-extrabold tracking-tight text-primary-foreground">
+        {prefix}
+        {count}
+        {suffix}
+      </span>
+      <span className="text-sm font-medium text-primary-foreground/70 uppercase tracking-widest">
+        {label}
+      </span>
+    </div>
+  );
+}
+
+// ─── Yacht Card ────────────────────────────────────────────────────────────
+
+
+
+function YachtCard({ yacht }: { yacht: Yacht }) {
+  return (
+    <motion.div
+      variants={cardVariant}
+      className="snap-start flex-shrink-0 w-[320px] sm:w-[360px] rounded-2xl border border-border bg-card shadow-sm hover:shadow-lg hover:scale-[1.02] transition-all duration-300 overflow-hidden group"
+    >
+      <div className="relative h-52 overflow-hidden">
+        <img
+          src={yacht.image}
+          alt={`${yacht.name} luxury yacht`}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+        <span className="absolute top-3 left-3 rounded-full bg-primary/90 text-primary-foreground text-xs font-semibold px-3 py-1 backdrop-blur-sm">
+          {yacht.type}
+        </span>
+        <span className="absolute top-3 right-3 rounded-full bg-background/80 text-foreground text-xs font-bold px-3 py-1 backdrop-blur-sm border border-border">
+          ${yacht.pricePerDay.toLocaleString()}/day
+        </span>
+      </div>
+      <div className="p-5 space-y-3">
+        <h3 className="text-lg font-bold text-foreground">{yacht.name}</h3>
+        <div className="flex items-center gap-1.5 text-muted-foreground text-sm">
+          <MapPin className="w-3.5 h-3.5 text-primary" />
+          <span>{yacht.location}</span>
+        </div>
+        <div className="flex items-center gap-4 text-sm text-muted-foreground pt-1 border-t border-border">
+          <span className="flex items-center gap-1.5">
+            <Users className="w-3.5 h-3.5 text-primary" />
+            {yacht.guests} guests
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Ruler className="w-3.5 h-3.5 text-primary" />
+            {yacht.lengthFt} ft
+          </span>
+        </div>
+        <Link
+          href="/fleet"
+          className="block w-full text-center rounded-lg bg-primary text-primary-foreground px-4 py-2.5 text-sm font-semibold transition-all hover:opacity-90 active:scale-95 mt-2"
+        >
+          View Details
+        </a>
+      </div>
+    </motion.div>
+  );
+}
+
+// ─── Section Wrapper ───────────────────────────────────────────────────────
+
+function SectionWrapper({
+  children,
+  className = "",
+}: {
+  children;
+  className?;
+}) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  return (
+    <motion.section
+      ref={ref}
+      initial="hidden"
+      animate={isInView ? "visible" : "hidden"}
+      className={className}
+    >
+      {children}
+    </motion.section>
+  );
+}
+
+// ─── Data ──────────────────────────────────────────────────────────────────
+
+const YACHTS: Yacht[] = [
+  {
+    name: "Azure Horizon",
+    type: "Motor Yacht",
+    pricePerDay: 18500,
+    guests: 12,
+    lengthFt: 112,
+    location: "Monaco, France",
+    image: "https://picsum.photos/seed/azure-horizon/600/400",
+  },
+  {
+    name: "Crystal Serenity",
+    type: "Sailing Yacht",
+    pricePerDay: 9800,
+    guests: 8,
+    lengthFt: 78,
+    location: "Santorini, Greece",
+    image: "https://picsum.photos/seed/crystal-serenity/600/400",
+  },
+  {
+    name: "Midnight Voyager",
+    type: "Superyacht",
+    pricePerDay: 32000,
+    guests: 20,
+    lengthFt: 158,
+    location: "Miami, USA",
+    image: "https://picsum.photos/seed/midnight-voyager/600/400",
+  },
+];
+
+const WHY_ITEMS = [
+  {
+    icon: Shield,
+    title: "Fully Insured",
+    desc: "Every charter is fully covered with comprehensive maritime insurance for complete peace of mind.",
+  },
+  {
+    icon: Star,
+    title: "Curated Fleet",
+    desc: "Every vessel is handpicked and rigorously inspected to meet our uncompromising luxury standards.",
+  },
+  {
+    icon: Anchor,
+    title: "Expert Crew",
+    desc: "Our certified captains and crew bring decades of experience to every voyage, worldwide.",
+  },
+  {
+    icon: Wind,
+    title: "Any Destination",
+    desc: "From the Mediterranean to the Caribbean — we arrange bespoke itineraries to any port of call.",
+  },
+];
+
+const DESTINATIONS = [
+  { name: "Santorini, Greece", image: "https://picsum.photos/seed/santorini-greece/400/300" },
+  { name: "Amalfi Coast, Italy", image: "https://picsum.photos/seed/amalfi-coast/400/300" },
+  { name: "French Riviera", image: "https://picsum.photos/seed/french-riviera/400/300" },
+  { name: "The Maldives", image: "https://picsum.photos/seed/maldives-ocean/400/300" },
+  { name: "Caribbean Islands", image: "https://picsum.photos/seed/caribbean-islands/400/300" },
+  { name: "Dubrovnik, Croatia", image: "https://picsum.photos/seed/dubrovnik-croatia/400/300" },
+];
+
+const TESTIMONIALS = [
+  {
+    name: "James & Sarah M.",
+    location: "United Kingdom",
+    quote:
+      "An absolutely breathtaking experience from start to finish. The crew was impeccable, the yacht was immaculate, and the Amalfi coastline took our breath away every single day.",
+    avatar: "https://picsum.photos/seed/testimonial-james/80/80",
+    stars: 5,
+  },
+  {
+    name: "Elena Vasquez",
+    location: "Spain",
+    quote:
+      "LuxeWave exceeded every single expectation I had. The level of personalised service, the attention to detail, and the sheer beauty of the vessel made it worth every penny.",
+    avatar: "https://picsum.photos/seed/testimonial-elena/80/80",
+    stars: 5,
+  },
+  {
+    name: "Robert Chen",
+    location: "Singapore",
+    quote:
+      "Our Mediterranean voyage was the stuff of dreams. LuxeWave handled every detail flawlessly — from the custom menu to the secret coves. We are already planning our return.",
+    avatar: "https://picsum.photos/seed/testimonial-robert/80/80",
+    stars: 5,
+  },
+];
+
+// ─── Page Component ────────────────────────────────────────────────────────
+
+function HomePage() {
+  // Stats inview
+  const statsRef = useRef(null);
+  const statsInView = useInView(statsRef, { once: true, margin: "-60px" });
+
+  return (
+    <main className="overflow-x-hidden">
+      {/* ── 1. HERO ── */}
+      <section className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        {/* Background Image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
+          style={{
+            backgroundImage:
+              "url('https://picsum.photos/seed/yacht-ocean/1920/1080')",
+          }}
+        />
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-background/65" />
+
+        {/* Content */}
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center gap-6">
+          {/* Badge */}
+          <motion.div
+            custom={0}
+            variants={fadeUpVariant}
+            initial="hidden"
+            animate="visible"
+          >
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 text-primary px-4 py-1.5 text-xs font-semibold uppercase tracking-widest backdrop-blur-sm">
+              ⚓ Premium Yacht Charters
+            </span>
+          </motion.div>
+
+          {/* Headline */}
+          <motion.h1
+            custom={0.2}
+            variants={fadeUpVariant}
+            initial="hidden"
+            animate="visible"
+            className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-foreground leading-[1.08] tracking-tight"
+          >
+            Set Sail in{" "}
+            <span className="text-primary">Absolute Luxury</span>
+          </motion.h1>
+
+          {/* Subtitle */}
+          <motion.p
+            custom={0.4}
+            variants={fadeUpVariant}
+            initial="hidden"
+            animate="visible"
+            className="max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed"
+          >
+            Discover the world's most breathtaking coastlines aboard a handpicked
+            fleet of superyachts. Bespoke itineraries. Expert crew. Memories that last
+            a lifetime.
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div
+            custom={0.6}
+            variants={fadeUpVariant}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-col sm:flex-row items-center gap-4 mt-2"
+          >
+            <Link
+              href="/fleet"
+              className="rounded-lg bg-primary text-primary-foreground px-8 py-3.5 text-base font-semibold shadow-lg hover:opacity-90 active:scale-95 transition-all duration-200"
+            >
+              Browse Fleet
+            </a>
+            <Link
+              href="/booking"
+              className="rounded-lg border border-border bg-background/50 text-foreground backdrop-blur-sm px-8 py-3.5 text-base font-semibold hover:bg-card active:scale-95 transition-all duration-200"
+            >
+              Book Now
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <motion.div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-muted-foreground"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, y: [0, 8, 0] }}
+          transition={{ delay: 1.2, duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <span className="text-xs font-medium uppercase tracking-widest">Scroll</span>
+          <ChevronDown className="w-5 h-5" />
+        </motion.div>
+      </section>
+
+      {/* ── 2. STATS BAR ── */}
+      <div ref={statsRef} className="bg-primary py-6">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 divide-primary-foreground/20 md:divide-x">
+            <StatItem target={50} suffix="+" label="Luxury Yachts" enabled={statsInView} />
+            <StatItem target={12} label="Destinations" enabled={statsInView} />
+            <StatItem target={5000} suffix="+" label="Charters Completed" enabled={statsInView} />
+            <StatItem prefix="4." target={9} suffix="★" label="Average Rating" enabled={statsInView} />
+          </div>
+        </div>
+      </div>
+
+      {/* ── 3. FEATURED YACHTS ── */}
+      <SectionWrapper className="py-24 px-6 bg-background">
+        <div className="max-w-7xl mx-auto">
+          <motion.div variants={fadeUpVariant} custom={0} className="mb-12 text-center">
+            <p className="text-primary text-sm font-semibold uppercase tracking-widest mb-3">
+              Our Fleet
+            </p>
+            <h2 className="text-4xl md:text-5xl font-extrabold text-foreground">
+              Featured Yachts
+            </h2>
+            <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-lg">
+              Explore our most sought-after vessels, each a masterpiece of design and engineering.
+            </p>
+          </motion.div>
+
+          {/* Horizontal Scroll */}
+          <motion.div
+            variants={staggerContainer}
+            className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-6 -mx-2 px-2 scrollbar-thin"
+            style={{ scrollbarWidth: "none" }}
+          >
+            {YACHTS.map((yacht) => (
+              <YachtCard key={yacht.name} yacht={yacht} />
+            ))}
+          </motion.div>
+
+          <motion.div variants={fadeUpVariant} custom={0.3} className="mt-10 text-center">
+            <Link
+              href="/fleet"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-card text-foreground px-7 py-3 text-sm font-semibold hover:bg-muted active:scale-95 transition-all"
+            >
+              View Full Fleet →
+            </a>
+          </motion.div>
+        </div>
+      </SectionWrapper>
+
+      {/* ── 4. WHY CHOOSE US ── */}
+      <SectionWrapper className="py-24 px-6 bg-muted">
+        <div className="max-w-7xl mx-auto">
+          <motion.div variants={fadeUpVariant} custom={0} className="mb-14 text-center">
+            <p className="text-primary text-sm font-semibold uppercase tracking-widest mb-3">
+              Our Promise
+            </p>
+            <h2 className="text-4xl md:text-5xl font-extrabold text-foreground">
+              Why Choose LuxeWave
+            </h2>
+            <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-lg">
+              We don't just charter yachts — we craft extraordinary maritime experiences.
+            </p>
+          </motion.div>
+
+          <motion.div
+            variants={staggerContainer}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
+            {WHY_ITEMS.map(({ icon: Icon, title, desc }) => (
+              <motion.div
+                key={title}
+                variants={cardVariant}
+                className="rounded-2xl border border-border bg-card p-6 flex flex-col gap-4 hover:shadow-md hover:scale-[1.02] transition-all duration-300"
+              >
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                  <Icon className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="text-lg font-bold text-foreground">{title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </SectionWrapper>
+
+      {/* ── 5. DESTINATIONS ── */}
+      <SectionWrapper className="py-24 px-6 bg-background">
+        <div className="max-w-7xl mx-auto">
+          <motion.div variants={fadeUpVariant} custom={0} className="mb-12 text-center">
+            <p className="text-primary text-sm font-semibold uppercase tracking-widest mb-3">
+              Set Your Course
+            </p>
+            <h2 className="text-4xl md:text-5xl font-extrabold text-foreground">
+              Explore Destinations
+            </h2>
+            <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-lg">
+              From sun-drenched Greek islands to turquoise Caribbean waters — your perfect
+              horizon awaits.
+            </p>
+          </motion.div>
+
+          <motion.div
+            variants={staggerContainer}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+          >
+            {DESTINATIONS.map(({ name, image }) => (
+              <motion.div
+                key={name}
+                variants={cardVariant}
+                className="relative rounded-2xl overflow-hidden h-56 group cursor-pointer"
+              >
+                <img
+                  src={image}
+                  alt={`${name} yacht destination`}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between">
+                  <div>
+                    <p className="text-primary-foreground font-bold text-lg leading-tight drop-shadow">
+                      {name}
+                    </p>
+                    <p className="text-primary-foreground/70 text-xs font-medium flex items-center gap-1 mt-0.5">
+                      <MapPin className="w-3 h-3" /> Charter Available
+                    </p>
+                  </div>
+                  <span className="rounded-full bg-primary/90 text-primary-foreground text-xs font-semibold px-3 py-1 backdrop-blur-sm">
+                    Explore →
+                  </span>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </SectionWrapper>
+
+      {/* ── 6. TESTIMONIALS ── */}
+      <SectionWrapper className="py-24 px-6 bg-muted">
+        <div className="max-w-7xl mx-auto">
+          <motion.div variants={fadeUpVariant} custom={0} className="mb-14 text-center">
+            <p className="text-primary text-sm font-semibold uppercase tracking-widest mb-3">
+              Guest Stories
+            </p>
+            <h2 className="text-4xl md:text-5xl font-extrabold text-foreground">
+              What Our Guests Say
+            </h2>
+            <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-lg">
+              Thousands of discerning travellers have trusted LuxeWave for their
+              most cherished voyages.
+            </p>
+          </motion.div>
+
+          <motion.div
+            variants={staggerContainer}
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            {TESTIMONIALS.map(({ name, location, quote, avatar, stars }) => (
+              <motion.div
+                key={name}
+                variants={cardVariant}
+                className="rounded-2xl border border-border bg-card p-6 flex flex-col gap-4 hover:shadow-md transition-shadow duration-300"
+              >
+                {/* Stars */}
+                <div className="flex gap-1">
+                  {Array.from({ length: stars }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className="w-4 h-4 text-primary fill-primary"
+                    />
+                  ))}
+                </div>
+
+                {/* Quote */}
+                <p className="text-muted-foreground text-sm leading-relaxed flex-1">
+                  &ldquo;{quote}&rdquo;
+                </p>
+
+                {/* Author */}
+                <div className="flex items-center gap-3 pt-4 border-t border-border">
+                  <img
+                    src={avatar}
+                    alt={`${name} profile photo`}
+                    className="w-10 h-10 rounded-full object-cover border border-border"
+                  />
+                  <div>
+                    <p className="text-foreground font-semibold text-sm">{name}</p>
+                    <p className="text-muted-foreground text-xs">{location}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </SectionWrapper>
+
+      {/* ── 7. CTA BANNER ── */}
+      <SectionWrapper className="py-24 px-6 bg-primary">
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.div variants={scaleVariant} className="flex flex-col items-center gap-6">
+            <span className="inline-block text-4xl">⛵</span>
+            <h2 className="text-4xl md:text-5xl font-extrabold text-primary-foreground leading-tight">
+              Ready to Set Sail?
+            </h2>
+            <p className="text-primary-foreground/75 text-lg max-w-xl leading-relaxed">
+              Contact our charter specialists for a bespoke experience tailored
+              to your every desire. Your dream voyage is just one call away.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center gap-4 mt-2">
+              <Link
+                href="/contact"
+                className="rounded-lg bg-background text-foreground px-8 py-3.5 text-base font-semibold hover:opacity-90 active:scale-95 transition-all shadow-lg"
+              >
+                Plan Your Voyage
+              </a>
+              <Link
+                href="/fleet"
+                className="rounded-lg border border-primary-foreground/30 text-primary-foreground px-8 py-3.5 text-base font-semibold hover:bg-primary-foreground/10 active:scale-95 transition-all"
+              >
+                View Full Fleet
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </SectionWrapper>
+    </main>
+  );
+}
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(React.createElement(HomePage));
+    </script>
+</body>
+</html>
